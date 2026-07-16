@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\TimeKeeper.Core\TimeKeeper.Core.csproj" />
+    <ProjectReference Include="..\TimeKeeper.Infrastructure\TimeKeeper.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <Product>SubLim3 Innovations Timekeeper</Product>
+    <Company>SubLim3 Innovations</Company>
+    <Description>Standalone employee time clock for Windows</Description>
+    <Version>0.1.0</Version>
+</PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\SubLim3-Innovations-Timekeeper-Admin-Guide.pdf">
+      <Link>SubLim3-Innovations-Timekeeper-Admin-Guide.pdf</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+# .NET build output
+**/bin/
+**/obj/
+.build/
+publish/
+artifacts/
+
+# Local dependency and installer caches
+.packages/
+installer/staging/
+installer/*.sed
+*.nupkg
+*.zip
+
+# Local user and IDE files
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Runtime data must never be committed
+*.db
+*.db-shm
+*.db-wal
+timecard-*.txt
+timecard-*.xlsx
+timecard-*.csv
+
+# Generated installers and executables
+*-Setup-*.exe
+*.msi

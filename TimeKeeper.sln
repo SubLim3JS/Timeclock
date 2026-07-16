@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5D7086E8-7384-4D90-BECD-0BE56CF1CB0A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimeKeeper.App", "src\TimeKeeper.App\TimeKeeper.App.csproj", "{D12D8096-D841-4BE6-9140-CF93B45651F3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimeKeeper.Core", "src\TimeKeeper.Core\TimeKeeper.Core.csproj", "{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimeKeeper.Infrastructure", "src\TimeKeeper.Infrastructure\TimeKeeper.Infrastructure.csproj", "{696EC45A-34F8-4BCA-BC42-8EA60129D505}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1321A629-FFCF-4992-991B-F895E8194527}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimeKeeper.Core.Tests", "tests\TimeKeeper.Core.Tests\TimeKeeper.Core.Tests.csproj", "{434F5776-6CD9-47ED-A1F4-FF9F67E03C27}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D12D8096-D841-4BE6-9140-CF93B45651F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D12D8096-D841-4BE6-9140-CF93B45651F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D12D8096-D841-4BE6-9140-CF93B45651F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D12D8096-D841-4BE6-9140-CF93B45651F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640}.Release|Any CPU.Build.0 = Release|Any CPU
+		{696EC45A-34F8-4BCA-BC42-8EA60129D505}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{696EC45A-34F8-4BCA-BC42-8EA60129D505}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{696EC45A-34F8-4BCA-BC42-8EA60129D505}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{696EC45A-34F8-4BCA-BC42-8EA60129D505}.Release|Any CPU.Build.0 = Release|Any CPU
+		{434F5776-6CD9-47ED-A1F4-FF9F67E03C27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{434F5776-6CD9-47ED-A1F4-FF9F67E03C27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{434F5776-6CD9-47ED-A1F4-FF9F67E03C27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{434F5776-6CD9-47ED-A1F4-FF9F67E03C27}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D12D8096-D841-4BE6-9140-CF93B45651F3} = {5D7086E8-7384-4D90-BECD-0BE56CF1CB0A}
+		{978A1AF4-CFC1-4C2D-AFDE-1088DFDD2640} = {5D7086E8-7384-4D90-BECD-0BE56CF1CB0A}
+		{696EC45A-34F8-4BCA-BC42-8EA60129D505} = {5D7086E8-7384-4D90-BECD-0BE56CF1CB0A}
+		{434F5776-6CD9-47ED-A1F4-FF9F67E03C27} = {1321A629-FFCF-4992-991B-F895E8194527}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,8 @@
+<Application x:Class="TimeKeeper.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="NavyBrush" Color="#14233C" />
+        <SolidColorBrush x:Key="BlueBrush" Color="#2F6FED" />
+    </Application.Resources>
+</Application>

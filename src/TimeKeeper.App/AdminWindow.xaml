@@ -1,0 +1,104 @@
+<Window x:Class="TimeKeeper.App.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajax Turner TimeKeeper — Administration"
+        Width="980" Height="700" MinWidth="860" MinHeight="620"
+        WindowStartupLocation="CenterOwner" Background="#F3F6FB" FontFamily="Segoe UI">
+    <Grid Margin="28">
+        <Border x:Name="AuthenticationPanel" Width="460" Padding="30" Background="White"
+                CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <TextBlock Text="AJAX TURNER TIMEKEEPER" FontSize="14" FontWeight="Bold" Foreground="#2F6FED" />
+                <TextBlock Text="by SubLim3 Innovations" FontSize="12" Foreground="#62718A" />
+                <TextBlock x:Name="AuthenticationTitle" Margin="0,6,0,4" Text="Administrator sign in"
+                           FontSize="28" FontWeight="Bold" Foreground="#14233C" />
+                <TextBlock x:Name="AuthenticationHelp" Margin="0,0,0,22" Foreground="#62718A" TextWrapping="Wrap" />
+                <TextBlock Text="Username" FontWeight="SemiBold" />
+                <TextBox x:Name="UsernameBox" Height="40" Margin="0,6,0,14" Padding="10,7" FontSize="15" />
+                <TextBlock Text="Password" FontWeight="SemiBold" />
+                <PasswordBox x:Name="PasswordBox" Height="40" Margin="0,6,0,14" Padding="10,7" FontSize="15" />
+                <TextBlock x:Name="ConfirmPasswordLabel" Text="Confirm password" FontWeight="SemiBold" Visibility="Collapsed" />
+                <PasswordBox x:Name="ConfirmPasswordBox" Height="40" Margin="0,6,0,14" Padding="10,7"
+                             FontSize="15" Visibility="Collapsed" />
+                <TextBlock x:Name="AuthenticationError" Margin="0,0,0,12" Foreground="#B02323"
+                           TextWrapping="Wrap" Visibility="Collapsed" />
+                <Button x:Name="AuthenticationButton" Height="46" Content="SIGN IN" Background="#2F6FED"
+                        Foreground="White" BorderThickness="0" FontWeight="Bold" Click="AuthenticationButton_OnClick" />
+            </StackPanel>
+        </Border>
+
+        <Grid x:Name="ManagementPanel" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="360" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="0,0,0,20">
+                <TextBlock Text="Employee Management" FontSize="30" FontWeight="Bold" Foreground="#14233C" />
+                <TextBlock x:Name="SignedInText" Foreground="#62718A" />
+            </StackPanel>
+
+            <Border Grid.Row="1" Grid.Column="0" Margin="0,0,20,0" Background="White" CornerRadius="10" Padding="18">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                    <TextBlock Text="Employees" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <DataGrid x:Name="EmployeesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              SelectionMode="Single" SelectionChanged="EmployeesGrid_OnSelectionChanged">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding EmployeeCode}" Width="90" />
+                            <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="*" />
+                            <DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="130" />
+                            <DataGridCheckBoxColumn Header="Active" Binding="{Binding Active}" Width="70" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="1" Background="White" CornerRadius="10" Padding="20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock x:Name="EmployeeFormTitle" Text="Add New Employee" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14" />
+                        <TextBlock Text="Employee ID *" FontWeight="SemiBold" />
+                        <TextBox x:Name="EmployeeCodeBox" Margin="0,4,0,10" Padding="8,6" />
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,5,0">
+                                <TextBlock Text="First name *" FontWeight="SemiBold" />
+                                <TextBox x:Name="FirstNameBox" Margin="0,4,0,10" Padding="8,6" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                                <TextBlock Text="Last name *" FontWeight="SemiBold" />
+                                <TextBox x:Name="LastNameBox" Margin="0,4,0,10" Padding="8,6" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="Department" FontWeight="SemiBold" />
+                        <TextBox x:Name="DepartmentBox" Margin="0,4,0,10" Padding="8,6" />
+                        <TextBlock Text="Position" FontWeight="SemiBold" />
+                        <TextBox x:Name="PositionBox" Margin="0,4,0,10" Padding="8,6" />
+                        <TextBlock Text="Hire date" FontWeight="SemiBold" />
+                        <DatePicker x:Name="HireDatePicker" Margin="0,4,0,10" SelectedDateFormat="Short" />
+                        <CheckBox x:Name="ActiveCheckBox" Content="Active employee" IsChecked="True"
+                                  FontWeight="SemiBold" Margin="0,2,0,12" />
+                        <TextBlock Text="Employee PIN *" FontWeight="SemiBold" />
+                        <PasswordBox x:Name="EmployeePinBox" Margin="0,4,0,4" Padding="8,6" MaxLength="12" />
+                        <TextBlock x:Name="PinHelpText" Text="Use 4–12 numbers. Every employee must have a unique PIN."
+                                   Foreground="#62718A" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10" />
+                        <TextBlock Text="Notes" FontWeight="SemiBold" />
+                        <TextBox x:Name="NotesBox" Margin="0,4,0,10" Padding="8,6" Height="55"
+                                 AcceptsReturn="True" TextWrapping="Wrap" />
+                        <TextBlock x:Name="EmployeeStatusText" Margin="0,0,0,10" TextWrapping="Wrap" Visibility="Collapsed" />
+                        <Button x:Name="AddEmployeeButton" Height="44" Content="ADD EMPLOYEE" Background="#2F6FED"
+                                Foreground="White" BorderThickness="0" FontWeight="Bold" Click="AddEmployeeButton_OnClick" />
+                        <Button x:Name="CancelEditButton" Height="38" Margin="0,8,0,0" Content="CANCEL EDIT"
+                                Visibility="Collapsed" Click="CancelEditButton_OnClick" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
